@@ -109,6 +109,7 @@ class _ThaiAddressFormState extends State<ThaiAddressForm> {
     super.initState();
     _initFuture = widget.controller.initialize();
     widget.controller.addListener(_onControllerChanged);
+    _onControllerChanged(); // pick up a zip code seeded before mounting
   }
 
   /// Keeps _zipController in sync whenever the controller's state changes.
@@ -126,6 +127,7 @@ class _ThaiAddressFormState extends State<ThaiAddressForm> {
       old.controller.removeListener(_onControllerChanged);
       _initFuture = widget.controller.initialize();
       widget.controller.addListener(_onControllerChanged);
+      _onControllerChanged();
     }
   }
 

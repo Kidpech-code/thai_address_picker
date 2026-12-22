@@ -151,21 +151,19 @@ class ThaiAddressController extends ValueNotifier<ThaiAddressSelection> {
   bool get isReady => repository.isInitialized;
 
   /// Initialise the underlying repository.  Safe to call multiple times and
-  /// from multiple places — the work is done only once.
+  /// from multiple places — the work is done only once.  If loading fails the
+  /// returned future completes with the error and the next call retries.
   ///
   /// Supply [bundle] when using a custom [AssetBundle] (e.g. in tests).
   Future<void> initialize({AssetBundle? bundle, bool useIsolate = true}) {
-    _initFuture ??= _doInitialize(bundle: bundle, useIsolate: useIsolate);
-    return _initFuture!;
-  }
-
-  Future<void> _doInitialize({
-    AssetBundle? bundle,
-    bool useIsolate = true,
-  }) async {
-    await repository.initialize(bundle: bundle, useIsolate: useIsolate);
-    // Notify listeners so FutureBuilder / ValueListenableBuilder rebuild.
-    notifyListeners();
+    // No notifyListeners() here: the controller may already be disposed
+    // when loading finishes (e.g. the picker was closed while loading).
+    return _initFuture ??= repository
+        .initialize(bundle: bundle, useIsolate: useIsolate)
+        .catchError((Object e, StackTrace st) {
+          _initFuture = null;
+          Error.throwWithStackTrace(e, st);
+        });
   }
 
   // ── Address mutations ──────────────────────────────────────────────────

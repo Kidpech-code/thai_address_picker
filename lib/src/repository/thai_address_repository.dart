@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../contracts/i_thai_address_repository.dart';
+import '../core/exceptions.dart';
 import '../models/geography.dart';
 import '../models/province.dart';
 import '../models/district.dart';
@@ -89,6 +90,8 @@ class ThaiAddressRepository implements IThaiAddressRepository {
   Map<int, District>? _districtMap;
   Map<int, SubDistrict>? _subDistrictMap;
   Map<String, List<SubDistrict>>? _zipCodeIndex;
+  Map<int, List<District>>? _districtsByProvince;
+  Map<int, List<SubDistrict>>? _subDistrictsByDistrict;
 
   // ── Village data — LAZY (NOT loaded at initialize) ───────────────────
   /// Coalesces concurrent callers so the file is decoded only once.
@@ -97,6 +100,10 @@ class ThaiAddressRepository implements IThaiAddressRepository {
 
   // ── Lifecycle ─────────────────────────────────────────────────────────
   bool _isInitialized = false;
+
+  /// Coalesces concurrent [initialize] callers; cleared on failure so a
+  /// later call can retry.
+  Future<void>? _initFuture;
 
   /// Stored during [initialize] so the lazy village loader can reuse it.
   AssetBundle? _bundle;
@@ -121,6 +128,9 @@ class ThaiAddressRepository implements IThaiAddressRepository {
     _districtMap = null;
     _subDistrictMap = null;
     _zipCodeIndex = null;
+    _districtsByProvince = null;
+    _subDistrictsByDistrict = null;
+    _initFuture = null;
     _subDistrictVillageMap = null;
     _villageFuture = null;
     _bundle = null;
@@ -129,9 +139,18 @@ class ThaiAddressRepository implements IThaiAddressRepository {
   // ── IThaiAddressRepository: initialize ───────────────────────────────
 
   @override
-  Future<void> initialize({AssetBundle? bundle, bool useIsolate = true}) async {
-    if (_isInitialized) return;
+  Future<void> initialize({AssetBundle? bundle, bool useIsolate = true}) {
+    if (_isInitialized) return Future.value();
+    return _initFuture ??= _doInitialize(bundle, useIsolate).catchError((
+      Object e,
+      StackTrace st,
+    ) {
+      _initFuture = null;
+      Error.throwWithStackTrace(e, st);
+    });
+  }
 
+  Future<void> _doInitialize(AssetBundle? bundle, bool useIsolate) async {
     _bundle = bundle;
     _useIsolate = useIsolate;
     final targetBundle = bundle ?? rootBundle;
@@ -168,7 +187,14 @@ class ThaiAddressRepository implements IThaiAddressRepository {
       _buildCoreIndexes();
       _isInitialized = true;
     } catch (e, st) {
-      throw Exception('ThaiAddressRepository.initialize failed: $e\n$st');
+      Error.throwWithStackTrace(
+        AddressInitializationException(
+          'ThaiAddressRepository.initialize failed',
+          cause: e,
+          stackTrace: st,
+        ),
+        st,
+      );
     }
   }
 
@@ -184,14 +210,27 @@ class ThaiAddressRepository implements IThaiAddressRepository {
     for (final s in _subDistricts!) {
       _zipCodeIndex!.putIfAbsent(s.zipCode, () => []).add(s);
     }
+    _districtsByProvince = _groupBy(_districts!, (d) => d.provinceId);
+    _subDistrictsByDistrict = _groupBy(_subDistricts!, (s) => s.districtId);
     // NOTE: village index is built lazily — see _loadVillages().
+  }
+
+  static Map<int, List<T>> _groupBy<T>(List<T> items, int Function(T) key) {
+    final map = <int, List<T>>{};
+    for (final item in items) {
+      map.putIfAbsent(key(item), () => []).add(item);
+    }
+    return map.map((k, v) => MapEntry(k, List<T>.unmodifiable(v)));
   }
 
   // ── Lazy village loading ──────────────────────────────────────────────
 
   Future<void> _ensureVillagesLoaded() async {
     if (_subDistrictVillageMap != null) return;
-    _villageFuture ??= _loadVillages();
+    _villageFuture ??= _loadVillages().catchError((Object e, StackTrace st) {
+      _villageFuture = null; // allow a retry on the next call
+      Error.throwWithStackTrace(e, st);
+    });
     await _villageFuture;
   }
 
@@ -281,13 +320,13 @@ class ThaiAddressRepository implements IThaiAddressRepository {
   @override
   List<District> getDistrictsByProvince(int provinceId) {
     _ensureInitialized();
-    return _districts!.where((d) => d.provinceId == provinceId).toList();
+    return _districtsByProvince![provinceId] ?? const [];
   }
 
   @override
   List<SubDistrict> getSubDistrictsByDistrict(int districtId) {
     _ensureInitialized();
-    return _subDistricts!.where((s) => s.districtId == districtId).toList();
+    return _subDistrictsByDistrict![districtId] ?? const [];
   }
 
   /// Lazy — triggers village loading on first call, O(1) thereafter.
