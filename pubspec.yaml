@@ -1,26 +1,51 @@
 name: thai_address_picker
-description: "High-performance Thai address picker with Province, District, Subdistrict, Zip Code. Features auto-completion and reverse lookup."
-version: 1.0.4
+description: "Offline Thai address picker (DOPA 2568 data): Province, District, Sub-district, Village and Zip Code with autocomplete and reverse lookup."
+version: 2.0.0
 homepage: https://github.com/Kidpech-code/thai_address_picker
+repository: https://github.com/Kidpech-code/thai_address_picker
+issue_tracker: https://github.com/Kidpech-code/thai_address_picker/issues
+topics:
+  - thai
+  - address
+  - picker
+  - thailand
+  - form
 
 environment:
   sdk: ^3.8.1
-  flutter: ">=1.17.0"
+  flutter: ">=3.32.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_riverpod: ^2.6.1
   freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
   build_runner: ^2.4.13
   freezed: ^3.2.4
   json_serializable: ^6.8.0
+
+screenshots:
+  - description: Thai address picker screenshot 1
+    path: assets/images/screenshot_1.png
+  - description: Thai address picker screenshot 2
+    path: assets/images/screenshot_2.png
+  - description: Thai address picker screenshot 3
+    path: assets/images/screenshot_3.png
+  - description: Thai address picker screenshot 4
+    path: assets/images/screenshot_4.png
+  - description: Thai address picker screenshot 5
+    path: assets/images/screenshot_5.png
+  - description: Thai address picker screenshot 6
+    path: assets/images/screenshot_6.png
+  - description: Thai address picker screenshot 7
+    path: assets/images/screenshot_7.png
+  - description: Thai address picker screenshot 8
+    path: assets/images/screenshot_8.png
 
 flutter:
   assets:

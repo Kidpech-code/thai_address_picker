@@ -122,7 +122,7 @@ class ThaiAddressSelection {
 /// await controller.initialize();
 ///
 /// // 3. Optionally seed an initial address
-/// await controller.setFromThaiAddress(existingAddress);
+/// controller.setFromThaiAddress(existingAddress);
 ///
 /// // 4. Feed to the widget tree
 /// ThaiAddressForm(controller: controller)

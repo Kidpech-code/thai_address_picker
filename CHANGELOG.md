@@ -2,7 +2,91 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.0.4] - 2025-01-09
+## [2.0.0] - 2026-12-22
+
+**Breaking release.** The package no longer depends on Riverpod, and the
+address data now uses DOPA codes from the 2568 (2025) dataset.
+
+### Breaking changes
+
+- Removed `flutter_riverpod` dependency and its re-export, plus
+  `thaiAddressRepositoryProvider`, `repositoryInitProvider`,
+  `thaiAddressNotifierProvider`, `ThaiAddressNotifier`, `ThaiAddressState`,
+  `availableDistrictsProvider` and `availableSubDistrictsProvider`.
+  State now lives in `ThaiAddressController` (a `ValueNotifier`).
+- `ThaiAddressForm` takes a required `controller`; `initialProvince`,
+  `initialDistrict` and `initialSubDistrict` were removed.
+- `ZipCodeAutocomplete` and `VillageAutocomplete` take a required
+  `repository`. Callbacks are now `onSuggestionSelected` (plus
+  `onZipCodeChanged` / `onCleared` for zip codes).
+- `ThaiAddressRepository.searchVillages` and `getVillagesBySubDistrict` are
+  now `async` (villages load lazily); the `villages` getter was removed.
+- `initialize()` failures throw `AddressInitializationException` (with the
+  original error as `cause`) instead of a plain `Exception`.
+- **Data:** IDs are now DOPA codes. 77 provinces, 928 districts (two
+  municipalities wrongly listed as districts removed), 7,436 sub-districts.
+  58 sub-district IDs now point to a different sub-district, the zip code of
+  89 sub-districts and many English names changed, and Bangkok khwaeng created in 2559-2564
+  (e.g. บางนาเหนือ/บางนาใต้, ดอนเมือง, สนามบิน) were added.
+  `ThaiAddress.*Id` values saved with 1.x may not resolve to the same place.
+
+### Migration from 1.x
+
+```dart
+// 1.x
+runApp(const ProviderScope(child: MyApp()));
+ThaiAddressForm(initialProvince: p, onChanged: (a) => ...);
+final state = ref.watch(thaiAddressNotifierProvider);
+
+// 2.0
+final controller = ThaiAddressController(repository: ThaiAddressRepository());
+controller.initialize();            // e.g. in initState
+ThaiAddressForm(controller: controller, onChanged: (a) => ...);
+controller.selectProvince(p);       // replaces initialProvince
+await controller.initialize();
+controller.setFromThaiAddress(saved); // restore a saved address
+final address = controller.toThaiAddress();
+controller.dispose();               // in dispose
+```
+
+- Remove `ProviderScope` if it was only there for this package, and add
+  `flutter_riverpod` to your own pubspec if your app still uses it.
+- `ThaiAddressPicker.showBottomSheet/showDialog` keep the same parameters
+  (plus an optional `repository`).
+- Re-resolve IDs saved with 1.x by name (`searchSubDistricts`) or zip code
+  (`getSubDistrictsByZipCode`) instead of trusting the stored ID.
+
+### Fixed
+
+- Concurrent `initialize()` calls no longer load and parse the assets twice.
+- A failed `initialize()` or village load is no longer cached forever; the
+  next call retries.
+- Closing the picker while data is still loading no longer throws
+  "used after being disposed".
+- A zip code set on the controller before the form mounts is now shown.
+- Zip-code fields accept digits only.
+- Bottom sheet no longer overflows in landscape with the keyboard open, and
+  respects the bottom safe area; it pops with its own context.
+- Zip/village chips use `colorScheme.primaryContainer`, readable in dark mode.
+- Villages that pointed to non-existent sub-districts were re-linked or
+  removed (117 rows whose sub-district no longer exists).
+
+### Added
+
+- `ThaiAddressLabels.zipCodeNotFound`, `loadError`, `retryButton`; the form
+  shows a localized load error with a Retry button.
+- Close button tooltip and localized barrier label (a11y).
+- `tool/generate_address_data.dart` regenerates the JSON assets from the DOPA
+  dataset behind `api.kidpech.app`.
+- `example/pubspec.yaml`, so the example app runs on its own.
+
+### Changed
+
+- District/sub-district lookups by parent use prebuilt indexes.
+- Assets are smaller (dropped unused `created_at`/`updated_at`/`deleted_at`).
+- Requires Flutter >= 3.32 (matches the Dart ^3.8.1 constraint).
+
+## [1.0.4] - 2026-01-26
 
 ### Added
 

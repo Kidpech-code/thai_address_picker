@@ -7,7 +7,8 @@ class CustomAddressFormExample extends StatefulWidget {
   const CustomAddressFormExample({super.key});
 
   @override
-  State<CustomAddressFormExample> createState() => _CustomAddressFormExampleState();
+  State<CustomAddressFormExample> createState() =>
+      _CustomAddressFormExampleState();
 }
 
 class _CustomAddressFormExampleState extends State<CustomAddressFormExample> {
@@ -62,8 +63,12 @@ class _CustomAddressFormExampleState extends State<CustomAddressFormExample> {
 
         // Get data from repository
         final provinces = _repository.provinces;
-        final districts = state.province != null ? _repository.getDistrictsByProvince(state.province!.id) : <District>[];
-        final subDistricts = state.district != null ? _repository.getSubDistrictsByDistrict(state.district!.id) : <SubDistrict>[];
+        final districts = state.province != null
+            ? _repository.getDistrictsByProvince(state.province!.id)
+            : <District>[];
+        final subDistricts = state.district != null
+            ? _repository.getSubDistrictsByDistrict(state.district!.id)
+            : <SubDistrict>[];
 
         return SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -86,7 +91,9 @@ class _CustomAddressFormExampleState extends State<CustomAddressFormExample> {
                 value: state.district,
                 items: districts,
                 itemBuilder: (district) => Text(district.nameTh),
-                onChanged: state.province != null ? (district) => _controller.selectDistrict(district) : null,
+                onChanged: state.province != null
+                    ? (district) => _controller.selectDistrict(district)
+                    : null,
               ),
               const SizedBox(height: 16),
 
@@ -96,13 +103,20 @@ class _CustomAddressFormExampleState extends State<CustomAddressFormExample> {
                 value: state.subDistrict,
                 items: subDistricts,
                 itemBuilder: (subDistrict) => Text(subDistrict.nameTh),
-                onChanged: state.district != null ? (subDistrict) => _controller.selectSubDistrict(subDistrict) : null,
+                onChanged: state.district != null
+                    ? (subDistrict) =>
+                          _controller.selectSubDistrict(subDistrict)
+                    : null,
               ),
               const SizedBox(height: 16),
 
               // Custom Zip Code Field
               TextField(
-                decoration: const InputDecoration(labelText: 'รหัสไปรษณีย์', border: OutlineInputBorder(), prefixIcon: Icon(Icons.local_post_office)),
+                decoration: const InputDecoration(
+                  labelText: 'รหัสไปรษณีย์',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.local_post_office),
+                ),
                 controller: _zipCodeController,
                 keyboardType: TextInputType.number,
                 maxLength: 5,
@@ -119,7 +133,13 @@ class _CustomAddressFormExampleState extends State<CustomAddressFormExample> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('ที่อยู่ที่เลือก:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        const Text(
+                          'ที่อยู่ที่เลือก:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
                         const Divider(),
                         _buildInfoRow('จังหวัด', state.province?.nameTh ?? '-'),
                         _buildInfoRow('อำเภอ', state.district?.nameTh ?? '-'),
@@ -171,7 +191,10 @@ class _CustomAddressFormExampleState extends State<CustomAddressFormExample> {
         children: [
           SizedBox(width: 100, child: Text('$label:')),
           Expanded(
-            child: Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+            child: Text(
+              value,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),

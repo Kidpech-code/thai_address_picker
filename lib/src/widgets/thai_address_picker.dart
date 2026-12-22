@@ -86,7 +86,7 @@ class ThaiAddressPicker {
       barrierDismissible: barrierDismissible,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       transitionDuration: const Duration(milliseconds: 300),
-      pageBuilder: (ctx, _, __) => Dialog(
+      pageBuilder: (ctx, _, _) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: _PickerContent(
           repository: repository ?? ThaiAddressRepository(),
@@ -212,7 +212,7 @@ class _PickerContentState extends State<_PickerContent> {
           Expanded(
             child: ValueListenableBuilder<ThaiAddressSelection>(
               valueListenable: _controller,
-              builder: (_, selection, __) => ElevatedButton(
+              builder: (_, selection, _) => ElevatedButton(
                 onPressed: selection.isEmpty
                     ? null
                     : () => widget.onConfirm(_controller.toThaiAddress()),

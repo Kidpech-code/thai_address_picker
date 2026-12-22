@@ -7,10 +7,12 @@ class CompleteIntegrationExample extends StatefulWidget {
   const CompleteIntegrationExample({super.key});
 
   @override
-  State<CompleteIntegrationExample> createState() => _CompleteIntegrationExampleState();
+  State<CompleteIntegrationExample> createState() =>
+      _CompleteIntegrationExampleState();
 }
 
-class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample> {
+class _CompleteIntegrationExampleState
+    extends State<CompleteIntegrationExample> {
   final _repository = ThaiAddressRepository();
   late ThaiAddressController _controller;
   final _pageController = PageController();
@@ -45,7 +47,11 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
   }
 
   void _goToPage(int page) {
-    _pageController.animateToPage(page, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+    _pageController.animateToPage(
+      page,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
     setState(() => _currentPage = page);
   }
 
@@ -71,14 +77,24 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: Row(
-            children: [_buildTabButton('Form', 0), _buildTabButton('Zip Code', 1), _buildTabButton('Village', 2), _buildTabButton('Summary', 3)],
+            children: [
+              _buildTabButton('Form', 0),
+              _buildTabButton('Zip Code', 1),
+              _buildTabButton('Village', 2),
+              _buildTabButton('Summary', 3),
+            ],
           ),
         ),
       ),
       body: PageView(
         controller: _pageController,
         onPageChanged: (page) => setState(() => _currentPage = page),
-        children: [_buildFormPage(), _buildZipCodePage(), _buildVillagePage(), _buildSummaryPage()],
+        children: [
+          _buildFormPage(),
+          _buildZipCodePage(),
+          _buildVillagePage(),
+          _buildSummaryPage(),
+        ],
       ),
     );
   }
@@ -91,12 +107,20 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: isActive ? Colors.white : Colors.transparent, width: 3)),
+            border: Border(
+              bottom: BorderSide(
+                color: isActive ? Colors.white : Colors.transparent,
+                width: 3,
+              ),
+            ),
           ),
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(color: isActive ? Colors.white : Colors.white60, fontWeight: isActive ? FontWeight.bold : FontWeight.normal),
+            style: TextStyle(
+              color: isActive ? Colors.white : Colors.white60,
+              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+            ),
           ),
         ),
       ),
@@ -109,7 +133,10 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Thai Address Form', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const Text(
+            'Thai Address Form',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 8),
           const Text('เลือกที่อยู่จากดรอปดาวน์'),
           const SizedBox(height: 16),
@@ -131,7 +158,10 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Zip Code Autocomplete', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const Text(
+            'Zip Code Autocomplete',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 8),
           const Text('พิมพ์รหัสไปรษณีย์เพื่อค้นหา'),
           const SizedBox(height: 16),
@@ -159,7 +189,10 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Village Autocomplete', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const Text(
+            'Village Autocomplete',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 8),
           const Text('พิมพ์ชื่อหมู่บ้านเพื่อค้นหา'),
           const SizedBox(height: 16),
@@ -190,7 +223,10 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('Address Summary', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const Text(
+                'Address Summary',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 16),
               Card(
                 child: Padding(
@@ -198,11 +234,20 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildSummaryRow('จังหวัด', state.province?.nameTh ?? '-'),
+                      _buildSummaryRow(
+                        'จังหวัด',
+                        state.province?.nameTh ?? '-',
+                      ),
                       const SizedBox(height: 8),
-                      _buildSummaryRow('อำเภอ/เขต', state.district?.nameTh ?? '-'),
+                      _buildSummaryRow(
+                        'อำเภอ/เขต',
+                        state.district?.nameTh ?? '-',
+                      ),
                       const SizedBox(height: 8),
-                      _buildSummaryRow('ตำบล/แขวง', state.subDistrict?.nameTh ?? '-'),
+                      _buildSummaryRow(
+                        'ตำบล/แขวง',
+                        state.subDistrict?.nameTh ?? '-',
+                      ),
                       const SizedBox(height: 8),
                       _buildSummaryRow('รหัสไปรษณีย์', state.zipCode ?? '-'),
                     ],
@@ -231,10 +276,16 @@ class _CompleteIntegrationExampleState extends State<CompleteIntegrationExample>
       children: [
         SizedBox(
           width: 120,
-          child: Text(label, style: TextStyle(fontSize: 14, color: Colors.grey.shade700)),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+          ),
         ),
         Expanded(
-          child: Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          child: Text(
+            value,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
         ),
       ],
     );

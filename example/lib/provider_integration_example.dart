@@ -103,14 +103,11 @@ class ProviderIntegrationExample extends StatelessWidget {
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
-                      _buildPoint('ProviderScope wrap app ด้านนอก'),
                       _buildPoint('Provider ใช้สำหรับ state management'),
                       _buildPoint(
                         'thai_address_picker + Provider ใช้ได้พร้อมกัน',
                       ),
-                      _buildPoint(
-                        'ไม่มี conflict ระหว่าง Riverpod กับ Provider',
-                      ),
+                      _buildPoint('ไม่ต้องใช้ ProviderScope'),
                     ],
                   ),
                 ],
@@ -281,20 +278,17 @@ class ProviderIntegrationExample extends StatelessWidget {
 // ==================== Setup Main ====================
 
 /// วิธีการใช้แบบนี้:
-/// 1. Wrap ด้วย ProviderScope (สำหรับ Riverpod)
-/// 2. Wrap ด้วย MultiProvider (สำหรับ Provider)
-/// 3. ใช้ Consumer เพื่อ listen ต่อ AddressFormState
+/// 1. Wrap ด้วย MultiProvider (สำหรับ Provider)
+/// 2. ใช้ Consumer เพื่อ listen ต่อ AddressFormState
 ///
 /// ```dart
 /// void main() {
 ///   runApp(
-///     ProviderScope(
-///       child: MultiProvider(
-///         providers: [
-///           ChangeNotifierProvider(create: (_) => AddressFormState()),
-///         ],
-///         child: const MyApp(),
-///       ),
+///     MultiProvider(
+///       providers: [
+///         ChangeNotifierProvider(create: (_) => AddressFormState()),
+///       ],
+///       child: const MyApp(),
 ///     ),
 ///   );
 /// }

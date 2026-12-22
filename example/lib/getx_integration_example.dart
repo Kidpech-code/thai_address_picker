@@ -89,10 +89,8 @@ class AddressFormGetXController extends GetxController {
 /// ```dart
 /// void main() {
 ///   runApp(
-///     ProviderScope(
-///       child: GetMaterialApp(
-///         home: const GetXIntegrationExample(),
-///       ),
+///     GetMaterialApp(
+///       home: const GetXIntegrationExample(),
 ///     ),
 ///   );
 /// }
@@ -143,11 +141,11 @@ class GetXIntegrationExample extends StatelessWidget {
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
-                      _buildPoint('ProviderScope wrap ด้านนอก'),
-                      _buildPoint('GetMaterialApp wrap ด้านใน'),
+                      _buildPoint('ไม่ต้อง wrap อะไรเพิ่ม'),
+                      _buildPoint('ใช้ GetMaterialApp ตามปกติ'),
                       _buildPoint('Get.put() สร้าง controller'),
                       _buildPoint('Obx() listen observable changes'),
-                      _buildPoint('ไม่มี conflict ระหว่าง Riverpod กับ GetX'),
+                      _buildPoint('ThaiAddressController ใช้ร่วมกับ GetX ได้'),
                     ],
                   ),
                 ],
@@ -342,17 +340,15 @@ class GetXIntegrationExample extends StatelessWidget {
 ///
 /// void main() {
 ///   runApp(
-///     ProviderScope(  // Riverpod (thai_address_picker)
-///       child: GetMaterialApp(  // GetX
-///         home: const GetXIntegrationExample(),
-///       ),
+///     GetMaterialApp(
+///       home: const GetXIntegrationExample(),
 ///     ),
 ///   );
 /// }
 /// ```
 ///
 /// ด้วยวิธีนี้:
-/// - Riverpod ทำงานสำหรับ thai_address_picker
+/// - thai_address_picker ใช้ ThaiAddressController (ValueNotifier)
 /// - GetX ทำงานสำหรับ state management ของ app
 /// - ไม่มี conflict ระหว่างกัน
 /// - สามารถใช้ทั้งสองแบบได้พร้อมกัน

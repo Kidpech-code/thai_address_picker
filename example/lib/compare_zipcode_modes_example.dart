@@ -35,8 +35,7 @@ class _CompareZipCodeModesExampleState
   @override
   void initState() {
     super.initState();
-    _autocompleteController =
-        ThaiAddressController(repository: _repository);
+    _autocompleteController = ThaiAddressController(repository: _repository);
     _simpleController = ThaiAddressController(repository: _repository);
     _init();
   }
@@ -57,9 +56,7 @@ class _CompareZipCodeModesExampleState
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('เปรียบเทียบ Autocomplete vs Simple'),
-        ),
+        appBar: AppBar(title: const Text('เปรียบเทียบ Autocomplete vs Simple')),
         body: const Center(child: CircularProgressIndicator()),
       );
     }

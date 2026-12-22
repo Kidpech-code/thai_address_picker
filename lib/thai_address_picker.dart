@@ -31,9 +31,6 @@ export 'src/widgets/thai_address_picker.dart';
 export 'src/widgets/zip_code_autocomplete.dart';
 export 'src/widgets/village_autocomplete.dart';
 
-// Optional Riverpod integration layer — uncomment if you use flutter_riverpod
-// export 'src/providers/thai_address_providers.dart';
-
 // ═══════════════════════════════════════════════════════════════════════════
 // Enterprise Architecture v2 — High-Performance Engine
 // ═══════════════════════════════════════════════════════════════════════════

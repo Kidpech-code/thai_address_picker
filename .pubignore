@@ -1,0 +1,10 @@
+# Not needed by package users
+IMPLEMENTATION_SUMMARY.md
+PROGRESS.md
+assets/data/spec/
+build.yaml
+tool/
+example/build/
+example/.dart_tool/
+.dart_tool/
+build/

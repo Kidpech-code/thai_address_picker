@@ -88,7 +88,13 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
                         children: [
                           Icon(Icons.info_outline, color: Colors.blue.shade700),
                           const SizedBox(width: 8),
-                          const Text('วิธีใช้งาน', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          const Text(
+                            'วิธีใช้งาน',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -137,7 +143,9 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
                 _buildSuccessCard(state),
               ] else if (state.error != null) ...[
                 _buildErrorCard(state.error!),
-              ] else if (state.zipCode != null && state.zipCode!.length == 5 && state.province == null) ...[
+              ] else if (state.zipCode != null &&
+                  state.zipCode!.length == 5 &&
+                  state.province == null) ...[
                 _buildMultipleSubDistrictsCard(state.zipCode!),
               ] else if (_zipCodeController.text.length == 5) ...[
                 _buildSearchingCard(),
@@ -145,7 +153,10 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
 
               // Example Zip Codes from real data
               const SizedBox(height: 32),
-              const Text('รหัสไปรษณีย์ที่สามารถทดสอบ (ข้อมูลจริงจากฐานข้อมูล):', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              const Text(
+                'รหัสไปรษณีย์ที่สามารถทดสอบ (ข้อมูลจริงจากฐานข้อมูล):',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+              ),
               const SizedBox(height: 8),
               _buildRealZipCodes(),
             ],
@@ -163,9 +174,14 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
     for (var subDistrict in _repository.subDistricts) {
       if (uniqueZips.add(subDistrict.zipCode) && examples.length < 10) {
         final district = _repository.getDistrictById(subDistrict.districtId);
-        final province = district != null ? _repository.getProvinceById(district.provinceId) : null;
+        final province = district != null
+            ? _repository.getProvinceById(district.provinceId)
+            : null;
 
-        examples.add({'zip': subDistrict.zipCode, 'name': '${province?.nameTh ?? ''} - ${district?.nameTh ?? ''}'});
+        examples.add({
+          'zip': subDistrict.zipCode,
+          'name': '${province?.nameTh ?? ''} - ${district?.nameTh ?? ''}',
+        });
       }
     }
 
@@ -199,21 +215,40 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
                 const SizedBox(width: 8),
                 Text(
                   'พบที่อยู่',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.green.shade700),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.green.shade700,
+                  ),
                 ),
               ],
             ),
             const Divider(height: 24),
-            _buildAddressRow('📍 จังหวัด', state.province!.nameTh, state.province!.nameEn),
+            _buildAddressRow(
+              '📍 จังหวัด',
+              state.province!.nameTh,
+              state.province!.nameEn,
+            ),
             const SizedBox(height: 8),
-            _buildAddressRow('🏘️ อำเภอ/เขต', state.district?.nameTh ?? '-', state.district?.nameEn ?? '-'),
+            _buildAddressRow(
+              '🏘️ อำเภอ/เขต',
+              state.district?.nameTh ?? '-',
+              state.district?.nameEn ?? '-',
+            ),
             const SizedBox(height: 8),
-            _buildAddressRow('🏠 ตำบล/แขวง', state.subDistrict?.nameTh ?? '-', state.subDistrict?.nameEn ?? '-'),
+            _buildAddressRow(
+              '🏠 ตำบล/แขวง',
+              state.subDistrict?.nameTh ?? '-',
+              state.subDistrict?.nameEn ?? '-',
+            ),
             const SizedBox(height: 8),
             _buildAddressRow('📮 รหัสไปรษณีย์', state.zipCode ?? '-', null),
             if (state.subDistrict?.lat != null) ...[
               const Divider(height: 24),
-              Text('📌 พิกัด: ${state.subDistrict!.lat}, ${state.subDistrict!.long}', style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+              Text(
+                '📌 พิกัด: ${state.subDistrict!.lat}, ${state.subDistrict!.long}',
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+              ),
             ],
           ],
         ),
@@ -225,10 +260,20 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+        Text(
+          label,
+          style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+        ),
         const SizedBox(height: 2),
-        Text(valueTh, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-        if (valueEn != null) Text(valueEn, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+        Text(
+          valueTh,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        if (valueEn != null)
+          Text(
+            valueEn,
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+          ),
       ],
     );
   }
@@ -245,7 +290,10 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
             Expanded(
               child: Text(
                 error,
-                style: TextStyle(color: Colors.red.shade700, fontWeight: FontWeight.w500),
+                style: TextStyle(
+                  color: Colors.red.shade700,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ],
@@ -261,7 +309,11 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
         padding: EdgeInsets.all(16),
         child: Row(
           children: [
-            SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+            SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
             SizedBox(width: 12),
             Text('กำลังค้นหา...'),
           ],
@@ -287,24 +339,37 @@ class _ZipCodeLookupExampleState extends State<ZipCodeLookupExample> {
                 Expanded(
                   child: Text(
                     'รหัสไปรษณีย์นี้มีหลายพื้นที่ (${subDistricts.length} แห่ง)',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: Colors.amber.shade900),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.amber.shade900,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            Text('กรุณาเลือกพื้นที่ที่ต้องการ:', style: TextStyle(color: Colors.grey.shade700)),
+            Text(
+              'กรุณาเลือกพื้นที่ที่ต้องการ:',
+              style: TextStyle(color: Colors.grey.shade700),
+            ),
             const SizedBox(height: 12),
             ...subDistricts.map((subDistrict) {
-              final district = _repository.getDistrictById(subDistrict.districtId);
-              final province = district != null ? _repository.getProvinceById(district.provinceId) : null;
+              final district = _repository.getDistrictById(
+                subDistrict.districtId,
+              );
+              final province = district != null
+                  ? _repository.getProvinceById(district.provinceId)
+                  : null;
 
               return Card(
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ListTile(
                   dense: true,
                   leading: const Icon(Icons.location_on, size: 20),
-                  title: Text(subDistrict.nameTh, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  title: Text(
+                    subDistrict.nameTh,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   subtitle: Text(
                     '${district?.nameTh ?? ''} • ${province?.nameTh ?? ''}',
                     style: TextStyle(fontSize: 12, color: Colors.grey.shade600),

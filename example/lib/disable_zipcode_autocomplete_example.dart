@@ -7,17 +7,24 @@ import 'package:thai_address_picker/thai_address_picker.dart';
 /// Useful when you want a simple text field for zip code input without
 /// the autocomplete suggestions dropdown.
 void main() {
-  runApp(const MaterialApp(home: DisableZipCodeAutocompleteExample(), debugShowCheckedModeBanner: false));
+  runApp(
+    const MaterialApp(
+      home: DisableZipCodeAutocompleteExample(),
+      debugShowCheckedModeBanner: false,
+    ),
+  );
 }
 
 class DisableZipCodeAutocompleteExample extends StatefulWidget {
   const DisableZipCodeAutocompleteExample({super.key});
 
   @override
-  State<DisableZipCodeAutocompleteExample> createState() => _DisableZipCodeAutocompleteExampleState();
+  State<DisableZipCodeAutocompleteExample> createState() =>
+      _DisableZipCodeAutocompleteExampleState();
 }
 
-class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutocompleteExample> {
+class _DisableZipCodeAutocompleteExampleState
+    extends State<DisableZipCodeAutocompleteExample> {
   final _repository = ThaiAddressRepository();
   late ThaiAddressController _controller;
   ThaiAddress? _selectedAddress;
@@ -45,13 +52,21 @@ class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutoco
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: AppBar(title: const Text('ปิด Zip Code Autocomplete'), backgroundColor: Colors.blue, foregroundColor: Colors.white),
+        appBar: AppBar(
+          title: const Text('ปิด Zip Code Autocomplete'),
+          backgroundColor: Colors.blue,
+          foregroundColor: Colors.white,
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('ปิด Zip Code Autocomplete'), backgroundColor: Colors.blue, foregroundColor: Colors.white),
+      appBar: AppBar(
+        title: const Text('ปิด Zip Code Autocomplete'),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -71,7 +86,11 @@ class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutoco
                         const SizedBox(width: 8),
                         Text(
                           'ตัวอย่างการปิด Autocomplete',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blue.shade700),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue.shade700,
+                          ),
                         ),
                       ],
                     ),
@@ -89,7 +108,10 @@ class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutoco
             const SizedBox(height: 20),
 
             // Form with disabled autocomplete
-            const Text('ฟอร์มที่อยู่ (ไม่มี Autocomplete)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text(
+              'ฟอร์มที่อยู่ (ไม่มี Autocomplete)',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 16),
 
             ThaiAddressForm(
@@ -109,7 +131,10 @@ class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutoco
             if (_selectedAddress != null) ...[
               const Divider(),
               const SizedBox(height: 16),
-              const Text('ที่อยู่ที่เลือก:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const Text(
+                'ที่อยู่ที่เลือก:',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 12),
               _buildAddressCard(_selectedAddress!),
             ],
@@ -127,10 +152,14 @@ class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutoco
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (address.provinceTh != null) _buildInfoRow('จังหวัด', address.provinceTh!),
-            if (address.districtTh != null) _buildInfoRow('อำเภอ/เขต', address.districtTh!),
-            if (address.subDistrictTh != null) _buildInfoRow('ตำบล/แขวง', address.subDistrictTh!),
-            if (address.zipCode != null) _buildInfoRow('รหัสไปรษณีย์', address.zipCode!),
+            if (address.provinceTh != null)
+              _buildInfoRow('จังหวัด', address.provinceTh!),
+            if (address.districtTh != null)
+              _buildInfoRow('อำเภอ/เขต', address.districtTh!),
+            if (address.subDistrictTh != null)
+              _buildInfoRow('ตำบล/แขวง', address.subDistrictTh!),
+            if (address.zipCode != null)
+              _buildInfoRow('รหัสไปรษณีย์', address.zipCode!),
           ],
         ),
       ),
@@ -147,7 +176,10 @@ class _DisableZipCodeAutocompleteExampleState extends State<DisableZipCodeAutoco
             width: 120,
             child: Text(
               '$label:',
-              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.grey,
+              ),
             ),
           ),
           Expanded(child: Text(value, style: const TextStyle(fontSize: 16))),

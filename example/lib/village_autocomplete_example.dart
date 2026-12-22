@@ -7,10 +7,12 @@ class VillageAutocompleteExample extends StatefulWidget {
   const VillageAutocompleteExample({super.key});
 
   @override
-  State<VillageAutocompleteExample> createState() => _VillageAutocompleteExampleState();
+  State<VillageAutocompleteExample> createState() =>
+      _VillageAutocompleteExampleState();
 }
 
-class _VillageAutocompleteExampleState extends State<VillageAutocompleteExample> {
+class _VillageAutocompleteExampleState
+    extends State<VillageAutocompleteExample> {
   final _repository = ThaiAddressRepository();
   bool _isLoading = true;
   String? _error;
@@ -69,7 +71,11 @@ class _VillageAutocompleteExampleState extends State<VillageAutocompleteExample>
                       children: [
                         Icon(Icons.info_outline, color: Colors.blue.shade700),
                         const SizedBox(width: 8),
-                        Text('วิธีใช้งาน', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                        Text(
+                          'วิธีใช้งาน',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -130,14 +136,21 @@ class _VillageAutocompleteExampleState extends State<VillageAutocompleteExample>
                 const SizedBox(width: 8),
                 Text(
                   'ผลลัพธ์ที่เลือก',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.green.shade700),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.green.shade700,
+                  ),
                 ),
               ],
             ),
             const Divider(height: 24),
             _buildInfoRow('🏘️ หมู่บ้าน', suggestion.village.nameTh),
             const SizedBox(height: 8),
-            _buildInfoRow('🏠 ตำบล/แขวง', suggestion.subDistrict?.nameTh ?? '-'),
+            _buildInfoRow(
+              '🏠 ตำบล/แขวง',
+              suggestion.subDistrict?.nameTh ?? '-',
+            ),
             const SizedBox(height: 8),
             _buildInfoRow('🏙️ อำเภอ/เขต', suggestion.district?.nameTh ?? '-'),
             const SizedBox(height: 8),
@@ -154,10 +167,16 @@ class _VillageAutocompleteExampleState extends State<VillageAutocompleteExample>
       children: [
         SizedBox(
           width: 140,
-          child: Text(label, style: TextStyle(fontSize: 14, color: Colors.grey.shade700)),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+          ),
         ),
         Expanded(
-          child: Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          child: Text(
+            value,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
         ),
       ],
     );

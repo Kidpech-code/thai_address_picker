@@ -7,10 +7,12 @@ class ZipCodeAutocompleteExample extends StatefulWidget {
   const ZipCodeAutocompleteExample({super.key});
 
   @override
-  State<ZipCodeAutocompleteExample> createState() => _ZipCodeAutocompleteExampleState();
+  State<ZipCodeAutocompleteExample> createState() =>
+      _ZipCodeAutocompleteExampleState();
 }
 
-class _ZipCodeAutocompleteExampleState extends State<ZipCodeAutocompleteExample> {
+class _ZipCodeAutocompleteExampleState
+    extends State<ZipCodeAutocompleteExample> {
   final _repository = ThaiAddressRepository();
   final _searchController = TextEditingController();
   bool _isLoading = true;
@@ -76,7 +78,11 @@ class _ZipCodeAutocompleteExampleState extends State<ZipCodeAutocompleteExample>
                       children: [
                         Icon(Icons.info_outline, color: Colors.blue.shade700),
                         const SizedBox(width: 8),
-                        Text('วิธีใช้งาน', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                        Text(
+                          'วิธีใช้งาน',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -137,7 +143,11 @@ class _ZipCodeAutocompleteExampleState extends State<ZipCodeAutocompleteExample>
                 const SizedBox(width: 8),
                 Text(
                   'ผลลัพธ์ที่เลือก',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.green.shade700),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.green.shade700,
+                  ),
                 ),
               ],
             ),
@@ -161,10 +171,16 @@ class _ZipCodeAutocompleteExampleState extends State<ZipCodeAutocompleteExample>
       children: [
         SizedBox(
           width: 140,
-          child: Text(label, style: TextStyle(fontSize: 14, color: Colors.grey.shade700)),
+          child: Text(
+            label,
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+          ),
         ),
         Expanded(
-          child: Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          child: Text(
+            value,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
         ),
       ],
     );

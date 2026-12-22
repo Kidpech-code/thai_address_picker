@@ -1,0 +1,22 @@
+name: thai_address_picker_example
+description: Examples for the thai_address_picker package.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.8.1
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.6.6
+  provider: ^6.1.2
+  thai_address_picker:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
