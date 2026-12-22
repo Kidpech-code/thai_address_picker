@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../contracts/i_thai_address_repository.dart';
 import '../controllers/thai_address_controller.dart';
@@ -53,7 +55,7 @@ class ThaiAddressPicker {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => _PickerContent(
+      builder: (sheetContext) => _PickerContent(
         repository: repository ?? ThaiAddressRepository(),
         initialAddress: initialAddress,
         useThai: useThai,
@@ -62,9 +64,9 @@ class ThaiAddressPicker {
         isDialog: false,
         onConfirm: (a) {
           result = a;
-          Navigator.of(context).pop();
+          Navigator.of(sheetContext).pop();
         },
-        onCancel: () => Navigator.of(context).pop(),
+        onCancel: () => Navigator.of(sheetContext).pop(),
       ),
     );
     return result;
@@ -82,7 +84,7 @@ class ThaiAddressPicker {
     return showGeneralDialog<ThaiAddress>(
       context: context,
       barrierDismissible: barrierDismissible,
-      barrierLabel: 'Thai Address Picker',
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       transitionDuration: const Duration(milliseconds: 300),
       pageBuilder: (ctx, _, __) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -158,97 +160,129 @@ class _PickerContentState extends State<_PickerContent> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final contentHeight = widget.height ?? screenHeight * 0.75;
-
-    return Container(
-      height: widget.isDialog ? null : contentHeight,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
+    final mq = MediaQuery.of(context);
+    final contentHeight = widget.height ?? mq.size.height * 0.75;
+    final header = Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Theme.of(context).dividerColor),
+        ),
       ),
-      child: Column(
-        mainAxisSize: widget.isDialog ? MainAxisSize.min : MainAxisSize.max,
+      child: Row(
         children: [
-          // ── Header ───────────────────────────────────────────────────
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(color: Theme.of(context).dividerColor),
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _effectiveLabels.getPickerTitle(widget.useThai),
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: widget.onCancel,
-                ),
-              ],
-            ),
-          ),
-
-          // ── Form ─────────────────────────────────────────────────────
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: ThaiAddressForm(
-                controller: _controller,
-                useThai: widget.useThai,
-                labels: widget.labels,
-              ),
+            child: Text(
+              _effectiveLabels.getPickerTitle(widget.useThai),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
-
-          // ── Actions ───────────────────────────────────────────────────
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: Theme.of(context).dividerColor),
+          IconButton(
+            icon: const Icon(Icons.close),
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            onPressed: widget.onCancel,
+          ),
+        ],
+      ),
+    );
+    final form = ThaiAddressForm(
+      controller: _controller,
+      useThai: widget.useThai,
+      labels: widget.labels,
+    );
+    final actions = Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: widget.onCancel,
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
+              child: Text(_effectiveLabels.getCancelButton(widget.useThai)),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: widget.onCancel,
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                    ),
-                    child: Text(
-                      _effectiveLabels.getCancelButton(widget.useThai),
-                    ),
-                  ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: ValueListenableBuilder<ThaiAddressSelection>(
+              valueListenable: _controller,
+              builder: (_, selection, __) => ElevatedButton(
+                onPressed: selection.isEmpty
+                    ? null
+                    : () => widget.onConfirm(_controller.toThaiAddress()),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ValueListenableBuilder<ThaiAddressSelection>(
-                    valueListenable: _controller,
-                    builder: (_, selection, __) => ElevatedButton(
-                      onPressed: selection.isEmpty
-                          ? null
-                          : () => widget.onConfirm(_controller.toThaiAddress()),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                      ),
-                      child: Text(
-                        _effectiveLabels.getConfirmButton(widget.useThai),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+                child: Text(_effectiveLabels.getConfirmButton(widget.useThai)),
+              ),
             ),
           ),
         ],
+      ),
+    );
+
+    if (widget.isDialog) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          header,
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: form,
+            ),
+          ),
+          actions,
+        ],
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: mq.viewInsets.bottom),
+      child: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final height = math.min(contentHeight, constraints.maxHeight);
+            // Too short for a fixed header + actions (e.g. landscape with the
+            // keyboard open): scroll everything together instead.
+            if (height < 360) {
+              return SizedBox(
+                height: height,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      header,
+                      Padding(padding: const EdgeInsets.all(16), child: form),
+                      actions,
+                    ],
+                  ),
+                ),
+              );
+            }
+            return SizedBox(
+              height: height,
+              child: Column(
+                children: [
+                  header,
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
+                      child: form,
+                    ),
+                  ),
+                  actions,
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

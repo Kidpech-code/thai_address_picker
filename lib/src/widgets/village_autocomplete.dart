@@ -96,10 +96,10 @@ class _VillageAutocompleteState extends State<VillageAutocomplete> {
         if (value.text.isEmpty) {
           return const Iterable<VillageSuggestion>.empty();
         }
-        return widget.repository.searchVillages(
-          value.text,
-          maxResults: widget.maxSuggestions,
-        );
+        // A failed load is retried on the next keystroke (see repository).
+        return widget.repository
+            .searchVillages(value.text, maxResults: widget.maxSuggestions)
+            .catchError((Object _) => const <VillageSuggestion>[]);
       },
       displayStringForOption: (s) => s.village.nameTh,
       fieldViewBuilder:
@@ -146,6 +146,7 @@ class _VillageAutocompleteState extends State<VillageAutocomplete> {
                     itemCount: options.length,
                     itemBuilder: (_, int i) {
                       final s = options.elementAt(i);
+                      final cs = Theme.of(ctx).colorScheme;
                       return ListTile(
                         dense: true,
                         leading: s.displayMoo.isNotEmpty
@@ -155,35 +156,29 @@ class _VillageAutocompleteState extends State<VillageAutocomplete> {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  // ignore: deprecated_member_use
-                                  color: Theme.of(
-                                    ctx,
-                                  ).primaryColor.withOpacity(0.1),
+                                  color: cs.primaryContainer,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
                                   s.displayMoo,
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: Theme.of(ctx).primaryColor,
-                                    fontSize: 12,
+                                    color: cs.onPrimaryContainer,
                                   ),
                                 ),
                               )
                             : null,
                         title: Text(
                           s.displayText,
-                          style: const TextStyle(fontSize: 14),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: s.subDistrict?.zipCode != null
                             ? Text(
-                                'รหัสไปรษณีย์: ${s.subDistrict!.zipCode}',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.grey.shade600,
-                                ),
+                                '${_labels.getZipCodeLabel(widget.useThai)}: '
+                                '${s.subDistrict!.zipCode}',
+                                style: Theme.of(ctx).textTheme.bodySmall
+                                    ?.copyWith(color: cs.onSurfaceVariant),
                               )
                             : null,
                         onTap: () => onSelected(s),

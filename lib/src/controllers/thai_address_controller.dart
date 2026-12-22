@@ -7,6 +7,7 @@ import '../models/district.dart';
 import '../models/sub_district.dart';
 import '../models/thai_address.dart';
 import '../models/suggestions.dart';
+import '../models/thai_address_labels.dart';
 
 // ---------------------------------------------------------------------------
 // ThaiAddressSelection — immutable snapshot of the current address state
@@ -21,6 +22,9 @@ class ThaiAddressSelection {
   final District? district;
   final SubDistrict? subDistrict;
   final String? zipCode;
+
+  /// Set (to the Thai default text) when a 5-digit zip code has no match.
+  /// [ThaiAddressForm] shows [ThaiAddressLabels.zipCodeNotFound] instead.
   final String? error;
 
   const ThaiAddressSelection({
@@ -231,7 +235,7 @@ class ThaiAddressController extends ValueNotifier<ThaiAddressSelection> {
     if (subs.isEmpty) {
       value = value.copyWith(
         zipCode: zipCode,
-        error: 'ไม่พบรหัสไปรษณีย์นี้',
+        error: ThaiAddressLabels.thai.zipCodeNotFound,
         clearSubDistrict: true,
         clearDistrict: true,
         clearProvince: true,

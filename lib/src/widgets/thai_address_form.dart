@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../controllers/thai_address_controller.dart';
 import '../models/thai_address.dart';
 import '../models/province.dart';
@@ -155,7 +156,20 @@ class _ThaiAddressFormState extends State<ThaiAddressForm> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('Error loading data: ${snapshot.error}'));
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(_effectiveLabels.getLoadError(widget.useThai)),
+                TextButton(
+                  onPressed: () => setState(() {
+                    _initFuture = widget.controller.initialize();
+                  }),
+                  child: Text(_effectiveLabels.getRetryButton(widget.useThai)),
+                ),
+              ],
+            ),
+          );
         }
         return ValueListenableBuilder<ThaiAddressSelection>(
           valueListenable: widget.controller,
@@ -164,6 +178,10 @@ class _ThaiAddressFormState extends State<ThaiAddressForm> {
       },
     );
   }
+
+  // The controller only sets `error` for an unknown zip code.
+  String? _zipError(ThaiAddressSelection s, ThaiAddressLabels labels) =>
+      s.error == null ? null : labels.getZipCodeNotFound(widget.useThai);
 
   Widget _buildForm(ThaiAddressSelection selection) {
     final ctrl = widget.controller;
@@ -284,7 +302,7 @@ class _ThaiAddressFormState extends State<ThaiAddressForm> {
                   helperText: labels.getZipCodeHelper(widget.useThai),
                   border: const OutlineInputBorder(),
                   prefixIcon: const Icon(Icons.local_post_office),
-                  errorText: selection.error,
+                  errorText: _zipError(selection, labels),
                 ),
             enabled: widget.enabled,
             useThai: widget.useThai,
@@ -312,9 +330,10 @@ class _ThaiAddressFormState extends State<ThaiAddressForm> {
                   hintText: labels.getZipCodeHint(widget.useThai),
                   border: const OutlineInputBorder(),
                   prefixIcon: const Icon(Icons.local_post_office),
-                  errorText: selection.error,
+                  errorText: _zipError(selection, labels),
                 ),
             keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             maxLength: 5,
             enabled: widget.enabled,
             onChanged: (v) {

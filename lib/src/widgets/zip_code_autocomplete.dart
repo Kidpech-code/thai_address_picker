@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../contracts/i_thai_address_repository.dart';
 import '../models/suggestions.dart';
 import '../models/thai_address_labels.dart';
@@ -129,6 +130,7 @@ class _ZipCodeAutocompleteState extends State<ZipCodeAutocomplete> {
                     prefixIcon: const Icon(Icons.local_post_office),
                   ),
               keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               maxLength: 5,
               onChanged: (v) {
                 if (v.isEmpty) {
@@ -161,6 +163,7 @@ class _ZipCodeAutocompleteState extends State<ZipCodeAutocomplete> {
                     itemCount: options.length,
                     itemBuilder: (_, int i) {
                       final s = options.elementAt(i);
+                      final cs = Theme.of(ctx).colorScheme;
                       return ListTile(
                         dense: true,
                         leading: Container(
@@ -169,31 +172,27 @@ class _ZipCodeAutocompleteState extends State<ZipCodeAutocomplete> {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            // ignore: deprecated_member_use
-                            color: Theme.of(ctx).primaryColor.withOpacity(0.1),
+                            color: cs.primaryContainer,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             s.zipCode,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Theme.of(ctx).primaryColor,
+                              color: cs.onPrimaryContainer,
                             ),
                           ),
                         ),
                         title: Text(
                           s.displayText,
-                          style: const TextStyle(fontSize: 14),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: s.displayTextEn.isNotEmpty
                             ? Text(
                                 s.displayTextEn,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.grey.shade600,
-                                ),
+                                style: Theme.of(ctx).textTheme.bodySmall
+                                    ?.copyWith(color: cs.onSurfaceVariant),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               )

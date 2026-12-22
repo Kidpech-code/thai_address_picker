@@ -118,7 +118,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('Error loading data'), findsOneWidget);
+    expect(find.text('โหลดข้อมูลที่อยู่ไม่สำเร็จ'), findsOneWidget);
+    expect(find.text('ลองใหม่'), findsOneWidget);
   });
 
   testWidgets('ThaiAddressForm calls onChanged logic only when enabled', (

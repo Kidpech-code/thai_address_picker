@@ -27,6 +27,7 @@ class ThaiAddressLabels {
   final String? zipCodeLabel;
   final String? zipCodeHint;
   final String? zipCodeHelper;
+  final String? zipCodeNotFound;
 
   // Village field labels
   final String? villageLabel;
@@ -38,6 +39,10 @@ class ThaiAddressLabels {
   final String? confirmButton;
   final String? cancelButton;
 
+  // Loading state
+  final String? loadError;
+  final String? retryButton;
+
   const ThaiAddressLabels({
     this.provinceLabel,
     this.districtLabel,
@@ -45,12 +50,15 @@ class ThaiAddressLabels {
     this.zipCodeLabel,
     this.zipCodeHint,
     this.zipCodeHelper,
+    this.zipCodeNotFound,
     this.villageLabel,
     this.villageHint,
     this.villageHelper,
     this.pickerTitle,
     this.confirmButton,
     this.cancelButton,
+    this.loadError,
+    this.retryButton,
   });
 
   /// Creates a copy with some fields replaced
@@ -61,12 +69,15 @@ class ThaiAddressLabels {
     String? zipCodeLabel,
     String? zipCodeHint,
     String? zipCodeHelper,
+    String? zipCodeNotFound,
     String? villageLabel,
     String? villageHint,
     String? villageHelper,
     String? pickerTitle,
     String? confirmButton,
     String? cancelButton,
+    String? loadError,
+    String? retryButton,
   }) {
     return ThaiAddressLabels(
       provinceLabel: provinceLabel ?? this.provinceLabel,
@@ -75,12 +86,15 @@ class ThaiAddressLabels {
       zipCodeLabel: zipCodeLabel ?? this.zipCodeLabel,
       zipCodeHint: zipCodeHint ?? this.zipCodeHint,
       zipCodeHelper: zipCodeHelper ?? this.zipCodeHelper,
+      zipCodeNotFound: zipCodeNotFound ?? this.zipCodeNotFound,
       villageLabel: villageLabel ?? this.villageLabel,
       villageHint: villageHint ?? this.villageHint,
       villageHelper: villageHelper ?? this.villageHelper,
       pickerTitle: pickerTitle ?? this.pickerTitle,
       confirmButton: confirmButton ?? this.confirmButton,
       cancelButton: cancelButton ?? this.cancelButton,
+      loadError: loadError ?? this.loadError,
+      retryButton: retryButton ?? this.retryButton,
     );
   }
 
@@ -92,12 +106,15 @@ class ThaiAddressLabels {
     zipCodeLabel: 'รหัสไปรษณีย์',
     zipCodeHint: 'กรอก 5 หลัก',
     zipCodeHelper: 'ระบบจะแนะนำที่อยู่อัตโนมัติ',
+    zipCodeNotFound: 'ไม่พบรหัสไปรษณีย์นี้',
     villageLabel: 'หมู่บ้าน',
     villageHint: 'ค้นหาชื่อหมู่บ้าน',
     villageHelper: 'ระบบจะแนะนำหมู่บ้านอัตโนมัติ',
     pickerTitle: 'เลือกที่อยู่',
     confirmButton: 'ยืนยัน',
     cancelButton: 'ยกเลิก',
+    loadError: 'โหลดข้อมูลที่อยู่ไม่สำเร็จ',
+    retryButton: 'ลองใหม่',
   );
 
   /// Default English labels
@@ -108,12 +125,15 @@ class ThaiAddressLabels {
     zipCodeLabel: 'Zip Code',
     zipCodeHint: 'Enter 5 digits',
     zipCodeHelper: 'Auto-suggestions enabled',
+    zipCodeNotFound: 'Zip code not found',
     villageLabel: 'Village',
     villageHint: 'Search village name',
     villageHelper: 'Auto-suggestions enabled',
     pickerTitle: 'Select Address',
     confirmButton: 'Confirm',
     cancelButton: 'Cancel',
+    loadError: 'Could not load address data',
+    retryButton: 'Retry',
   );
 
   /// Get label with fallback to default Thai or English
@@ -153,4 +173,14 @@ class ThaiAddressLabels {
 
   String getCancelButton(bool useThai) =>
       cancelButton ?? (useThai ? thai.cancelButton! : english.cancelButton!);
+
+  String getZipCodeNotFound(bool useThai) =>
+      zipCodeNotFound ??
+      (useThai ? thai.zipCodeNotFound! : english.zipCodeNotFound!);
+
+  String getLoadError(bool useThai) =>
+      loadError ?? (useThai ? thai.loadError! : english.loadError!);
+
+  String getRetryButton(bool useThai) =>
+      retryButton ?? (useThai ? thai.retryButton! : english.retryButton!);
 }
